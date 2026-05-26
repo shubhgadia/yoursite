@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -340,8 +340,8 @@
         }
 
         .blog-section-heading {
-            max-width: 840px;
-            margin: 0 auto 1rem;
+            max-width: 1040px;
+            margin: 0 auto 1.25rem;
             display: flex;
             align-items: end;
             justify-content: space-between;
@@ -359,15 +359,17 @@
         }
 
         .blog-index {
-            max-width: 840px;
+            max-width: 1040px;
             margin: 0 auto 3rem;
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 1rem;
+            align-items: stretch;
         }
 
         .post-card {
-            display: block;
+            display: flex;
+            flex-direction: column;
             background: #ffffff;
             border: 1px solid rgba(171, 173, 174, 0.28);
             border-radius: 1rem;
@@ -376,6 +378,7 @@
             color: inherit;
             box-shadow: var(--shadow-soft);
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            min-height: 100%;
         }
 
         .post-card:hover {
@@ -387,10 +390,10 @@
         .post-card-featured {
             grid-column: 1 / -1;
             display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 1.5rem;
+            grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+            gap: 2rem;
             align-items: center;
-            padding: 1.6rem 1.75rem;
+            padding: 1.75rem 2rem;
             background: linear-gradient(135deg, rgba(74, 64, 224, 0.07), rgba(255, 255, 255, 0.92));
         }
 
@@ -433,39 +436,7 @@
             color: #485052;
             font-size: 0.96rem;
             line-height: 1.7;
-        }
-
-        .post-card-toggle {
-            margin-top: 1rem;
-            background: rgba(74, 64, 224, 0.04);
-            color: #4a40e0;
-            border: 1px solid rgba(74, 64, 224, 0.18);
-            border-radius: 999px;
-            padding: 0.7rem 1rem;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .post-card-toggle:hover {
-            border-color: rgba(74, 64, 224, 0.34);
-            background: rgba(74, 64, 224, 0.04);
-        }
-
-        .post-card-expanded {
-            display: none;
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--surface-high);
-        }
-
-        .post-card-expanded.open {
-            display: block;
-        }
-
-        .post-card-expanded p + p {
-            margin-top: 1rem;
+            margin-top: auto;
         }
 
         .featured-post-shell {
@@ -712,6 +683,7 @@
             }
 
             .post-card {
+                display: block;
                 padding: 1.2rem 1.15rem;
                 border-radius: 1rem;
             }
@@ -763,6 +735,7 @@
                     <a href="about.html" class="nav-link">About Us</a>
                     <a href="contact.html" class="nav-link">Contact</a>
                     <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+                    <a href="terms.html" class="nav-link">Terms</a>
                 </div>
                 <button class="hamburger" id="hamburgerMenuButton" aria-label="Open menu" aria-expanded="false" aria-controls="navDropdownMenu" type="button">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -780,6 +753,7 @@
             <a href="about.html" class="nav-dropdown-link">About Us</a>
             <a href="contact.html" class="nav-dropdown-link">Contact</a>
             <a href="privacy-policy.html" class="nav-dropdown-link">Privacy Policy</a>
+            <a href="terms.html" class="nav-dropdown-link">Terms</a>
         </div>
         <div class="scroll-progress-container">
             <div class="scroll-progress-bar" id="scrollProgress"></div>
@@ -807,79 +781,49 @@
                 <p>The current full guide stays below as the featured post. It covers the safest no-login workflow, why Instagram exports are now the best approach, and how to check non-followers in a few minutes.</p>
             </a>
 
-            <article class="post-card">
+            <a href="instagram-data-export-file.html" class="post-card">
                 <div class="post-card-header">
                     <span class="post-card-icon" aria-hidden="true">02</span>
                     <div>
-                        <h2 class="post-card-title">The One Instagram File That Shows Who Doesn't Follow You Back</h2>
-                        <span class="post-card-date">January 2026</span>
+                        <h2 class="post-card-title">The Instagram Export Files You Need to Find Non-Followers</h2>
+                        <span class="post-card-date">May 2026</span>
                     </div>
                 </div>
-                <p>What Instagram's official data export really contains, why it's safe, and how it lets you check who doesn't follow you back without logging into any app.</p>
-                <button class="post-card-toggle" type="button" aria-expanded="false">Read more</button>
-                <div class="post-card-expanded">
-                    <p>Instagram stores everything about your account in a downloadable data file. Most people have no idea this file exists, but it contains a complete record of every account following you and every account you follow. This is the same data Instagram uses internally, which means it is always accurate and always up to date as of the moment you request it. No third-party tool, no login required — just your own data handed directly to you by Instagram.</p>
-                    <p>To get this file you go to your Instagram settings, find the option to download your data, select the followers and following information only, and request the export in JSON format. Instagram emails you when it is ready, usually within a few hours. The file you receive contains two key lists — your followers and your following. Comparing these two lists tells you exactly who is not following you back, with complete accuracy and zero risk to your account.</p>
-                    <p>This approach is fundamentally different from how most instagram unfollower checker tools work. Traditional tools connect to your account directly, scrape your follower data in real time, and store it on their own servers. This violates Instagram's terms of service and puts your account at risk of being flagged, restricted, or banned. Using your own data export sidesteps all of these risks entirely because you are simply reading a file that Instagram gave you.</p>
-                    <p>UnfollowerSpy was built specifically to work with this file. You upload the zip file Instagram gives you, and within seconds you see a complete list of every account you follow that is not following you back. The tool runs entirely in your browser, your data never leaves your device, and there is no login, no account connection, and no risk whatsoever to your Instagram account.</p>
-                </div>
-            </article>
+                <p>Which files matter, why JSON is the right export format, and how the follower comparison works without account access.</p>
+            </a>
 
-            <article class="post-card">
+            <a href="safe-instagram-unfollower-checker.html" class="post-card">
                 <div class="post-card-header">
                     <span class="post-card-icon" aria-hidden="true">03</span>
                     <div>
-                        <h2 class="post-card-title">Why Using Your Instagram Export Is the Safest Way to See Who Doesn't Follow You Back</h2>
-                        <span class="post-card-date">November 2025</span>
+                        <h2 class="post-card-title">How to Tell Whether an Instagram Unfollower Checker Is Safe</h2>
+                        <span class="post-card-date">May 2026</span>
                     </div>
                 </div>
-                <p>Shady unfollower apps require logins and put your account at risk. Instagram's official data export gives you everything you need — safely, privately, and accurately.</p>
-                <button class="post-card-toggle" type="button" aria-expanded="false">Read more</button>
-                <div class="post-card-expanded">
-                    <p>The instagram unfollow tracker market is full of tools that make bold promises but deliver serious risks. The vast majority require you to hand over your Instagram username and password, connect your account via a third-party login, or grant permissions that give the tool access to your private data. Every single one of these approaches violates Instagram's platform policies, and Instagram actively detects and penalises accounts that use them.</p>
-                    <p>When you use your Instagram data export instead, you are working entirely within the rules. Instagram explicitly provides this export feature for users who want access to their own data. It is built into the app and the website, it is free, and it gives you everything you need to perform a complete follower audit without involving any third party at all. The data is yours, collected by you, processed locally on your device.</p>
-                    <p>The safety advantage goes beyond just avoiding a ban. Tools that require your login credentials are also a significant privacy and security risk. Once you hand over your password, you have no control over what that tool does with it. Many of these services have been caught selling user data, using accounts to post spam, or storing credentials insecurely. The consequences range from annoying to devastating depending on how the tool misuses your access.</p>
-                    <p>Using UnfollowerSpy with your Instagram export eliminates every one of these risks. There is no password entry, no account connection, no server-side storage of your data. You get the same accurate results — a complete list of who doesn't follow you back on instagram — with none of the exposure. For anyone who takes their account security seriously, the export method is the only responsible choice in 2026.</p>
-                </div>
-            </article>
+                <p>A practical checklist for avoiding risky login-based tools and choosing a privacy-first workflow.</p>
+            </a>
 
-            <article class="post-card">
+            <a href="how-to-export-instagram-data.html" class="post-card">
                 <div class="post-card-header">
                     <span class="post-card-icon" aria-hidden="true">04</span>
                     <div>
-                        <h2 class="post-card-title">How to Export Your Instagram Data in 2026 (Step-by-Step)</h2>
-                        <span class="post-card-date">September 2025</span>
+                        <h2 class="post-card-title">How to Export Instagram Followers and Following Data</h2>
+                        <span class="post-card-date">May 2026</span>
                     </div>
                 </div>
-                <p>Quick guide to downloading your Instagram export so you can track followers, unfollowers, and more.</p>
-                <button class="post-card-toggle" type="button" aria-expanded="false">Read more</button>
-                <div class="post-card-expanded">
-                    <p>Downloading your Instagram data is simpler than most people expect. Instagram has made this process straightforward because data portability is now a legal requirement in many countries. Here is exactly how to do it in 2026, whether you are on mobile or desktop.</p>
-                    <p>On mobile, open the Instagram app and tap your profile picture in the bottom right. Tap the three lines in the top right corner, then tap Your Activity, then Download your information. You will be taken to a screen where you can choose what data to include. Select Followers and Following only to keep the file small and fast to process. Choose JSON as the format — this is important because UnfollowerSpy requires JSON format, not HTML. Enter your email address and tap Request Download.</p>
-                    <p>On desktop, go to instagram.com and log in. Click your profile picture in the top right, then click Your Activity, then Download your information. The process is identical from this point — select Followers and Following, choose JSON format, enter your email, and submit the request.</p>
-                    <p>Instagram will send you an email when your export is ready. This usually takes anywhere from a few minutes to a few hours depending on how busy their servers are. The email contains a download link that gives you a zip file. Once you have this zip file, go to UnfollowerSpy, upload the file, and your complete unfollower list appears instantly. No waiting, no login, no risk — just accurate results from your own data.</p>
-                </div>
-            </article>
+                <p>Step-by-step export instructions, what options to choose, and what to do when the zip file arrives.</p>
+            </a>
 
-            <article class="post-card">
+            <a href="tracking-unfollowers-cheat-sheet.html" class="post-card">
                 <div class="post-card-header">
                     <span class="post-card-icon" aria-hidden="true">05</span>
                     <div>
-                        <h2 class="post-card-title">Tracking Unfollowers Cheat Sheet (Fastest Method, No Login)</h2>
-                        <span class="post-card-date">March 2026</span>
+                        <h2 class="post-card-title">Non-Follower Audit Cheat Sheet for Instagram</h2>
+                        <span class="post-card-date">May 2026</span>
                     </div>
                 </div>
-                <p>The fastest way to see who doesn't follow you back on Instagram using your data export. No login, no apps, no confusion.</p>
-                <button class="post-card-toggle" type="button" aria-expanded="false">Read more</button>
-                <div class="post-card-expanded">
-                    <p>If you want to check who doesn't follow you back on instagram as quickly as possible with no login and no app download, here is the fastest method available in 2026. This entire process takes about five minutes once your Instagram export is ready.</p>
-                    <p>Step one: Request your Instagram data export. Go to Instagram settings, tap Your Activity, tap Download your information, select Followers and Following, choose JSON format, and submit. Wait for the email from Instagram — this is the only waiting time in the entire process.</p>
-                    <p>Step two: Download the zip file from the email Instagram sends you. Do not unzip it. Keep it exactly as Instagram sent it.</p>
-                    <p>Step three: Go to unfollowerspy.com on any device — phone, tablet, or computer. Tap the Select ZIP File button and choose the zip file you just downloaded. The tool processes everything instantly in your browser.</p>
-                    <p>Step four: Your complete list of non-followers appears immediately, sorted A to Z. Use the search bar to find specific accounts. Use the time filter to see who you followed recently versus long ago. Use the sort button to reverse the order. Copy all usernames with one tap if you want to keep a record.</p>
-                    <p>That is the entire process. No password entered anywhere. No app installed. No account connected. Your data never left your device. This is the fastest and safest way to do an instagram follower audit in 2026 and it costs nothing.</p>
-                </div>
-            </article>
+                <p>A focused checklist for reviewing non-followers without treating the result like a daily scoreboard.</p>
+            </a>
         </section>
 
         <section class="featured-post-shell container">
@@ -987,6 +931,7 @@
                 <a href="about.html" class="nav-link" style="margin: 0;">About Us</a>
                 <a href="contact.html" class="nav-link" style="margin: 0;">Contact</a>
                 <a href="privacy-policy.html" class="nav-link" style="margin: 0;">Privacy Policy</a>
+                <a href="terms.html" class="nav-link" style="margin: 0;">Terms</a>
             </div>
         </div>
     </section>
@@ -1038,16 +983,6 @@
             }
         });
 
-        document.querySelectorAll('.post-card-toggle').forEach(button => {
-            button.addEventListener('click', function() {
-                const expanded = button.nextElementSibling;
-                if (!expanded) return;
-                const isOpen = expanded.classList.toggle('open');
-                button.textContent = isOpen ? 'Show less' : 'Read more';
-                button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            });
-        });
-
         window.onscroll = function() {
             let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
             let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -1058,3 +993,7 @@
     </script>
 </body>
 </html>
+
+
+
+

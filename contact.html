@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -72,6 +72,20 @@
             color: var(--primary);
             font-family: 'Manrope', sans-serif;
             text-decoration: none;
+        }
+
+        .back-arrow-button {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            margin-right: 0.9rem;
+            color: #4a40e0;
+            text-decoration: none;
+            background: transparent;
+            border: 0;
+            flex-shrink: 0;
         }
 
         .pill-badge {
@@ -256,6 +270,14 @@
                 display: none;
             }
 
+            .back-arrow-button {
+                display: inline-flex;
+            }
+
+            .logo {
+                font-size: 1rem;
+            }
+
             .nav-links {
                 display: none;
             }
@@ -277,12 +299,18 @@
             }
         }
     </style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1972049048294019" crossorigin="anonymous"></script>
 </head>
 <body>
     <nav>
         <div class="container" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
-            <a href="index.html" class="logo">UnfollowerSpy</a>
+            <div style="display: flex; align-items: center;">
+                <a href="index.html" class="back-arrow-button" aria-label="Back to home">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M14 6L8 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </a>
+                <a href="index.html" class="logo">UnfollowerSpy</a>
+            </div>
             <div style="display: flex; align-items: center;">
                 <div class="nav-links">
                     <a href="index.html" class="nav-link">Home</a>
@@ -291,6 +319,7 @@
                     <a href="about.html" class="nav-link">About Us</a>
                     <a href="contact.html" class="nav-link">Contact</a>
                     <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+                    <a href="terms.html" class="nav-link">Terms</a>
                 </div>
                 <button class="hamburger" id="hamburgerMenuButton" aria-label="Open menu" aria-expanded="false" aria-controls="navDropdownMenu" type="button">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -308,6 +337,7 @@
             <a href="about.html" class="nav-dropdown-link">About Us</a>
             <a href="contact.html" class="nav-dropdown-link">Contact</a>
             <a href="privacy-policy.html" class="nav-dropdown-link">Privacy Policy</a>
+            <a href="terms.html" class="nav-dropdown-link">Terms</a>
         </div>
     </nav>
 
@@ -333,6 +363,7 @@
                     </div>
                     <div class="label">Email us at</div>
                     <a href="mailto:unfollowerspy@gmail.com" class="email-link">unfollowerspy@gmail.com</a>
+                    <p class="response-note">Use this address for bug reports, privacy questions, article corrections, and feedback about the Instagram export workflow. Please do not send your Instagram password or attach your full Instagram export unless we specifically ask for a small, redacted example.</p>
                 </div>
             </div>
             <p class="response-note">Response time is typically within 24-48 hours.</p>
@@ -349,6 +380,7 @@
                 <a href="about.html" class="nav-link" style="margin: 0;">About Us</a>
                 <a href="contact.html" class="nav-link" style="margin: 0;">Contact</a>
                 <a href="privacy-policy.html" class="nav-link" style="margin: 0;">Privacy Policy</a>
+                <a href="terms.html" class="nav-link" style="margin: 0;">Terms</a>
             </div>
         </div>
     </section>
@@ -393,3 +425,6 @@
     </script>
 </body>
 </html>
+
+
+
