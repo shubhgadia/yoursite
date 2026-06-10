@@ -7,6 +7,7 @@
     <title>UnfollowerSpy - Free Instagram Unfollower Checker, No Login Required</title>
     <meta name="description" content="Free Instagram unfollower checker. See who doesn't follow you back without login. Upload your Instagram data file and get instant results privately.">
     <meta name="keywords" content="instagram unfollow checker, who doesn't follow me back instagram, instagram unfollower tracker, no login instagram checker">
+    <link rel="canonical" href="https://unfollowerspy.com/">
     <meta property="og:title" content="UnfollowerSpy - See Who Doesn't Follow You Back">
     <meta property="og:description" content="Find out who isn't following you back on Instagram. Free, private, no login required.">
     <meta property="og:url" content="https://unfollowerspy.com">
@@ -1762,6 +1763,10 @@
                     return true;
                 });
 
+                if (candidateEntries.length === 0) {
+                    throw new Error("This zip file does not contain JSON data. Please request your Instagram export again, choose JSON format, and select Followers and Following only.");
+                }
+
                 const followerFiles = candidateEntries.filter(entry => {
                     const fileName = entry.name.split('/').pop().toLowerCase();
                     return fileName.includes('followers') && fileName.endsWith('.json');
@@ -1822,7 +1827,7 @@
                 console.log("Following found:", following.length);
 
                 if (followers.length === 0 && following.length === 0) {
-                    throw new Error("We could not find your followers and following data in this zip file. Please make sure you downloaded the correct file.");
+                    throw new Error("We could not find followers and following data in this zip file. Please export Followers and Following from Instagram in JSON format, then upload that zip file.");
                 }
 
                 const followerSet = new Set(followers);

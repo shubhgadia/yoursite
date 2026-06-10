@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Instagram Export Upload Errors and Fixes - UnfollowerSpy</title>
+    <meta name="description" content="Fix common Instagram export upload errors in UnfollowerSpy, including ZIP files with no JSON data, missing followers files, and oversized archives.">
+    <link rel="canonical" href="https://unfollowerspy.com/upload-errors.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="content-page.css">
+</head>
+<body>
+    <nav>
+        <div class="container nav-inner">
+            <div class="brand-group">
+                <a href="index.html" class="back-arrow-button" aria-label="Back to home">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M14 6L8 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </a>
+                <a href="index.html" class="logo">UnfollowerSpy</a>
+            </div>
+            <div style="display: flex; align-items: center;">
+                <div class="desktop-nav-links">
+                    <div class="nav-links">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="blog.html" class="nav-link">Blog</a>
+                        <a href="index.html#faq" class="nav-link">FAQ</a>
+                        <a href="about.html" class="nav-link">About Us</a>
+                        <a href="contact.html" class="nav-link">Contact</a>
+                        <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+                        <a href="terms.html" class="nav-link">Terms</a>
+                    </div>
+                </div>
+                <button class="hamburger" id="hamburgerMenuButton" aria-label="Open menu" aria-expanded="false" aria-controls="navDropdownMenu" type="button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect x="2" y="5" width="20" height="2" rx="1" fill="#1a1a2e"/>
+                        <rect x="2" y="11" width="20" height="2" rx="1" fill="#1a1a2e"/>
+                        <rect x="2" y="17" width="20" height="2" rx="1" fill="#1a1a2e"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="nav-dropdown" id="navDropdownMenu">
+            <a href="index.html" class="nav-dropdown-link">Home</a>
+            <a href="blog.html" class="nav-dropdown-link">Blog</a>
+            <a href="index.html#faq" class="nav-dropdown-link">FAQ</a>
+            <a href="about.html" class="nav-dropdown-link">About Us</a>
+            <a href="contact.html" class="nav-dropdown-link">Contact</a>
+            <a href="privacy-policy.html" class="nav-dropdown-link">Privacy Policy</a>
+            <a href="terms.html" class="nav-dropdown-link">Terms</a>
+        </div>
+    </nav>
+    <main class="page-shell">
+        <article class="article-card">
+            <span class="article-eyebrow">Troubleshooting</span>
+            <div class="article-meta"><span>Reviewed: June 2026</span><span>Based on real export ZIP checks</span></div>
+            <h1>Instagram Export Upload Errors and Fixes</h1>
+            <p>Most upload problems in UnfollowerSpy come from the export file, not from the browser. Instagram can generate several kinds of archives: media archives, message archives, account information archives, and follower/following archives. Only one of those contains the structured JSON lists UnfollowerSpy needs.</p>
+            <p>This guide explains what each common error means, how to fix it, and how to request the smallest export that works.</p>
+
+            <h2>Error: This zip file does not contain JSON data</h2>
+            <p>This means the ZIP opened successfully, but there were no `.json` files inside. A common cause is downloading a media-heavy archive that contains photos, videos, stories, or message attachments instead of structured account data.</p>
+            <p>Fix: request a new Instagram export and choose JSON format. If Instagram lets you customize the export, select only Followers and Following. Do not choose HTML format for this tool.</p>
+
+            <h2>Error: Followers and following data was not found</h2>
+            <p>This means the ZIP has JSON files, but not the specific follower lists needed for comparison. The expected files usually live in a path like `connections/followers_and_following/followers_1.json` and `connections/followers_and_following/following.json`.</p>
+            <p>Fix: create a new export with the Followers and Following category selected. If you exported a full archive, make sure Instagram included the `connections` folder.</p>
+
+            <h2>Why very large ZIP files can fail</h2>
+            <p>Some full Instagram archives are several gigabytes because they include media and message attachments. UnfollowerSpy processes files in your browser, so huge archives can be slow to read and may use more memory than your device can comfortably handle.</p>
+            <p>The best fix is not to force the huge ZIP through the tool. Request a smaller export containing only Followers and Following. That export is usually much faster and avoids handling private data that is unrelated to the audit.</p>
+
+            <h2>What to do if Instagram sends multiple files</h2>
+            <p>Instagram may split a large export into several ZIP files. One file might contain media, another might contain account data, and another might contain messages or other activity. If UnfollowerSpy rejects one file, try the ZIP that contains `connections` or `followers_and_following` data.</p>
+            <p>If you are not sure which file is correct, look at the file size and folder names. A huge archive full of photos and videos is usually not the right one. The useful follower export is often much smaller because it mostly contains structured JSON text.</p>
+
+            <h2>Quick diagnosis checklist</h2>
+            <ul>
+                <li>If the ZIP contains no JSON files, it is the wrong export format or wrong archive category.</li>
+                <li>If the ZIP contains JSON but no follower files, the Followers and Following category was not included.</li>
+                <li>If the ZIP is several gigabytes, export only the required category instead of a full account archive.</li>
+                <li>If the result seems old, request a fresh export and run the audit on the same day.</li>
+            </ul>
+
+            <h2>How this page was tested</h2>
+            <p>This troubleshooting page was written after comparing two real Instagram ZIP exports: one archive that contained no JSON files and another archive that included `followers_1.json` and `following.json`. That difference is exactly why one file failed and the other could be processed.</p>
+            <p>The site now checks for the no-JSON case and shows a more specific message. That should help users fix the export instead of assuming the tool is broken.</p>
+        </article>
+    </main>
+    <section class="footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 UnfollowerSpy. Privacy First. Local Processing only.</p>
+            <div class="footer-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+                <a href="index.html#faq" class="nav-link">FAQ</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+                <a href="terms.html" class="nav-link">Terms</a>
+            </div>
+        </div>
+    </section>
+    <script>
+        const hamburgerMenuButton = document.getElementById('hamburgerMenuButton');
+        const navDropdownMenu = document.getElementById('navDropdownMenu');
+        function closeNavDropdown() { if (navDropdownMenu) navDropdownMenu.classList.remove('open'); if (hamburgerMenuButton) hamburgerMenuButton.setAttribute('aria-expanded', 'false'); }
+        function toggleNavDropdown() { if (!navDropdownMenu || !hamburgerMenuButton) return; const isOpen = navDropdownMenu.classList.toggle('open'); hamburgerMenuButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false'); }
+        if (hamburgerMenuButton) hamburgerMenuButton.addEventListener('click', function(event) { event.stopPropagation(); toggleNavDropdown(); });
+        if (navDropdownMenu) navDropdownMenu.querySelectorAll('.nav-dropdown-link').forEach(link => link.addEventListener('click', closeNavDropdown));
+        document.addEventListener('click', function(event) { if (!navDropdownMenu || !hamburgerMenuButton) return; if (!navDropdownMenu.contains(event.target) && !hamburgerMenuButton.contains(event.target)) closeNavDropdown(); });
+        window.addEventListener('resize', function() { if (window.innerWidth > 768) closeNavDropdown(); });
+    </script>
+</body>
+</html>

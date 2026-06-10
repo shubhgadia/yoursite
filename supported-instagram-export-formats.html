@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Supported Instagram Export Formats - UnfollowerSpy</title>
+    <meta name="description" content="See which Instagram export formats UnfollowerSpy supports and how to request the correct Followers and Following JSON archive.">
+    <link rel="canonical" href="https://unfollowerspy.com/supported-instagram-export-formats.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="content-page.css">
+</head>
+<body>
+    <nav>
+        <div class="container nav-inner">
+            <div class="brand-group"><a href="index.html" class="back-arrow-button" aria-label="Back to home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 6L8 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a href="index.html" class="logo">UnfollowerSpy</a></div>
+            <div style="display: flex; align-items: center;"><div class="desktop-nav-links"><div class="nav-links"><a href="index.html" class="nav-link">Home</a><a href="blog.html" class="nav-link">Blog</a><a href="index.html#faq" class="nav-link">FAQ</a><a href="about.html" class="nav-link">About Us</a><a href="contact.html" class="nav-link">Contact</a><a href="privacy-policy.html" class="nav-link">Privacy Policy</a><a href="terms.html" class="nav-link">Terms</a></div></div><button class="hamburger" id="hamburgerMenuButton" aria-label="Open menu" aria-expanded="false" aria-controls="navDropdownMenu" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="5" width="20" height="2" rx="1" fill="#1a1a2e"/><rect x="2" y="11" width="20" height="2" rx="1" fill="#1a1a2e"/><rect x="2" y="17" width="20" height="2" rx="1" fill="#1a1a2e"/></svg></button></div>
+        </div>
+        <div class="nav-dropdown" id="navDropdownMenu"><a href="index.html" class="nav-dropdown-link">Home</a><a href="blog.html" class="nav-dropdown-link">Blog</a><a href="index.html#faq" class="nav-dropdown-link">FAQ</a><a href="about.html" class="nav-dropdown-link">About Us</a><a href="contact.html" class="nav-dropdown-link">Contact</a><a href="privacy-policy.html" class="nav-dropdown-link">Privacy Policy</a><a href="terms.html" class="nav-dropdown-link">Terms</a></div>
+    </nav>
+    <main class="page-shell">
+        <article class="article-card">
+            <span class="article-eyebrow">Reference</span>
+            <div class="article-meta"><span>Reviewed: June 2026</span><span>Compatibility notes</span></div>
+            <h1>Supported Instagram Export Formats</h1>
+            <p>UnfollowerSpy supports Instagram exports that include follower and following lists in JSON format. It does not need your entire Instagram archive, and it does not need media, messages, stories, saved posts, ads information, or login history.</p>
+            <p>Choosing the right export matters because the tool runs locally in your browser. A small, focused export is faster, safer, and easier to troubleshoot than a multi-gigabyte account archive.</p>
+
+            <h2>Supported</h2>
+            <ul>
+                <li>ZIP files downloaded from Instagram's export flow.</li>
+                <li>JSON format exports.</li>
+                <li>Files named `followers_1.json`, `followers.json`, or other follower JSON files.</li>
+                <li>A file named `following.json`.</li>
+                <li>Exports where follower files are inside `connections/followers_and_following/`.</li>
+            </ul>
+
+            <h2>Not supported</h2>
+            <ul>
+                <li>HTML exports.</li>
+                <li>Archives that only contain photos, videos, reels, stories, or message attachments.</li>
+                <li>ZIP files with no JSON files.</li>
+                <li>Manually edited folders where the follower files were renamed or removed.</li>
+                <li>Live Instagram account connections, passwords, or session cookies.</li>
+            </ul>
+
+            <h2>Best export settings</h2>
+            <p>When requesting your file, choose JSON as the format and select only Followers and Following if Instagram offers category selection. Use the full date range or all time option, because the following list should represent your current account relationship data as completely as possible.</p>
+            <p>If Instagram sends multiple ZIP files, upload the ZIP that contains the `connections` folder and follower JSON files. Media-only ZIPs are usually not useful for this tool.</p>
+
+            <h2>How to identify the right ZIP</h2>
+            <p>A useful ZIP usually contains folder names such as `connections` or `followers_and_following`. A media archive usually contains many files under folders like `media`, `stories`, `messages`, `photos`, or `videos`. If the archive is several gigabytes and mostly contains images or videos, it is probably not the focused follower export.</p>
+            <p>You do not need to unzip the archive to use UnfollowerSpy, but understanding the difference can help if Instagram sends more than one file. Choose the ZIP that contains JSON account data rather than the one that contains only media files.</p>
+
+            <h2>Why smaller exports are better</h2>
+            <p>A smaller follower-only export is easier on your browser and better for privacy. The comparison does not need messages, media, contacts, ad topics, login records, or saved content. Keeping those categories out of the ZIP reduces the amount of personal data you handle and lowers the chance of upload errors.</p>
+
+            <h2>Why HTML exports are not supported</h2>
+            <p>HTML exports are meant for a person to open and read. JSON exports are structured for software to parse consistently. Supporting JSON keeps the comparison more reliable and avoids fragile scraping of human-readable HTML pages.</p>
+
+            <h2>How this page was tested</h2>
+            <p>The current parser was checked against Instagram archives containing `connections/followers_and_following/followers_1.json` and `connections/followers_and_following/following.json`. It also detects when a ZIP contains no JSON files and explains the problem to the user.</p>
+            <p>These notes will be updated if Instagram changes the export structure. If your export has a different follower file path, contact us with a redacted file listing rather than sending the full archive.</p>
+        </article>
+    </main>
+    <section class="footer"><div class="container footer-inner"><p>&copy; 2026 UnfollowerSpy. Privacy First. Local Processing only.</p><div class="footer-links"><a href="index.html" class="nav-link">Home</a><a href="blog.html" class="nav-link">Blog</a><a href="index.html#faq" class="nav-link">FAQ</a><a href="about.html" class="nav-link">About Us</a><a href="contact.html" class="nav-link">Contact</a><a href="privacy-policy.html" class="nav-link">Privacy Policy</a><a href="terms.html" class="nav-link">Terms</a></div></div></section>
+    <script>
+        const hamburgerMenuButton = document.getElementById('hamburgerMenuButton'); const navDropdownMenu = document.getElementById('navDropdownMenu');
+        function closeNavDropdown(){ if(navDropdownMenu) navDropdownMenu.classList.remove('open'); if(hamburgerMenuButton) hamburgerMenuButton.setAttribute('aria-expanded','false'); }
+        function toggleNavDropdown(){ if(!navDropdownMenu || !hamburgerMenuButton) return; const isOpen = navDropdownMenu.classList.toggle('open'); hamburgerMenuButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false'); }
+        if(hamburgerMenuButton) hamburgerMenuButton.addEventListener('click', function(event){ event.stopPropagation(); toggleNavDropdown(); });
+        if(navDropdownMenu) navDropdownMenu.querySelectorAll('.nav-dropdown-link').forEach(link => link.addEventListener('click', closeNavDropdown));
+        document.addEventListener('click', function(event){ if(!navDropdownMenu || !hamburgerMenuButton) return; if(!navDropdownMenu.contains(event.target) && !hamburgerMenuButton.contains(event.target)) closeNavDropdown(); });
+        window.addEventListener('resize', function(){ if(window.innerWidth > 768) closeNavDropdown(); });
+    </script>
+</body>
+</html>

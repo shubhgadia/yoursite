@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Instagram Followers JSON File Structure - UnfollowerSpy</title>
+    <meta name="description" content="Understand the Instagram followers and following JSON file structure used by UnfollowerSpy to compare non-followers locally.">
+    <link rel="canonical" href="https://unfollowerspy.com/instagram-json-file-structure.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="content-page.css">
+</head>
+<body>
+    <nav><div class="container nav-inner"><div class="brand-group"><a href="index.html" class="back-arrow-button" aria-label="Back to home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 6L8 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a href="index.html" class="logo">UnfollowerSpy</a></div><div style="display:flex;align-items:center;"><div class="desktop-nav-links"><div class="nav-links"><a href="index.html" class="nav-link">Home</a><a href="blog.html" class="nav-link">Blog</a><a href="index.html#faq" class="nav-link">FAQ</a><a href="about.html" class="nav-link">About Us</a><a href="contact.html" class="nav-link">Contact</a><a href="privacy-policy.html" class="nav-link">Privacy Policy</a><a href="terms.html" class="nav-link">Terms</a></div></div><button class="hamburger" id="hamburgerMenuButton" aria-label="Open menu" aria-expanded="false" aria-controls="navDropdownMenu" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="5" width="20" height="2" rx="1" fill="#1a1a2e"/><rect x="2" y="11" width="20" height="2" rx="1" fill="#1a1a2e"/><rect x="2" y="17" width="20" height="2" rx="1" fill="#1a1a2e"/></svg></button></div></div><div class="nav-dropdown" id="navDropdownMenu"><a href="index.html" class="nav-dropdown-link">Home</a><a href="blog.html" class="nav-dropdown-link">Blog</a><a href="index.html#faq" class="nav-dropdown-link">FAQ</a><a href="about.html" class="nav-dropdown-link">About Us</a><a href="contact.html" class="nav-dropdown-link">Contact</a><a href="privacy-policy.html" class="nav-dropdown-link">Privacy Policy</a><a href="terms.html" class="nav-dropdown-link">Terms</a></div></nav>
+    <main class="page-shell">
+        <article class="article-card">
+            <span class="article-eyebrow">Technical Guide</span>
+            <div class="article-meta"><span>Reviewed: June 2026</span><span>For JSON exports</span></div>
+            <h1>Instagram Followers JSON File Structure</h1>
+            <p>UnfollowerSpy works by comparing usernames from two structured lists in your Instagram export. The first list contains accounts that follow you. The second list contains accounts you follow. The comparison is local: the browser reads the JSON files and builds the result without sending the archive to a server.</p>
+
+            <h2>Typical folder path</h2>
+            <p>In many exports, the useful files appear under `connections/followers_and_following/`. The follower list may be split into one or more files, such as `followers_1.json`. The following list is usually named `following.json`.</p>
+
+            <h2>Typical entry shape</h2>
+            <p>Instagram export entries commonly include a `string_list_data` array. Inside that array, the useful values are usually the username, profile link, and timestamp. UnfollowerSpy reads those fields, trims the username, skips deleted entries, and keeps a unique set of accounts.</p>
+
+            <h2>Why the tool looks for more than one follower file</h2>
+            <p>Large accounts may receive follower data split across multiple files. That is why UnfollowerSpy does not look only for a single exact file called `followers.json`. It scans JSON files whose names include `followers`, then combines the usernames it can read. This makes the parser more tolerant when Instagram creates files such as `followers_1.json` or similar numbered exports.</p>
+            <p>The following list is usually simpler because Instagram commonly stores it in `following.json`. If that file is missing, the tool cannot know which accounts you currently follow, so it cannot calculate who does not follow back.</p>
+
+            <h2>How the comparison works</h2>
+            <ol>
+                <li>Read every follower JSON file found in the ZIP.</li>
+                <li>Extract each follower username into a set.</li>
+                <li>Read `following.json` and extract the accounts you follow.</li>
+                <li>Show accounts from following that do not exist in the follower set.</li>
+            </ol>
+
+            <h2>Why timestamps are shown</h2>
+            <p>Instagram may include timestamps on following entries. When present, UnfollowerSpy can use them for time-based filtering. A timestamp is not proof of when someone unfollowed you. It is simply useful context from the export.</p>
+
+            <h2>Example of the comparison logic</h2>
+            <p>Imagine your followers list contains `alex`, `maya`, and `dev`. Your following list contains `alex`, `maya`, `sam`, and `nina`. The result would show `sam` and `nina` because they appear in following but not in followers. The tool is not judging those accounts or claiming they recently unfollowed you. It is only comparing two lists from the export.</p>
+            <p>This is also why the export date matters. If `sam` follows you after the export is created, that new relationship will not appear until you request another export.</p>
+
+            <h2>What can break parsing</h2>
+            <ul>
+                <li>Using HTML export instead of JSON.</li>
+                <li>Uploading a media-only archive.</li>
+                <li>Removing the `connections` folder before uploading.</li>
+                <li>Editing JSON files manually and breaking their structure.</li>
+            </ul>
+
+            <h2>Privacy note</h2>
+            <p>Understanding the JSON structure can make the workflow less mysterious, but the export is still private account data. Keep the ZIP secure, avoid sharing the full archive, and delete it from shared devices when you are done.</p>
+
+            <h2>How this page was reviewed</h2>
+            <p>This page describes the same structure the current browser parser expects: follower JSON files, a following JSON file, username values inside structured entries, and optional timestamps. It was written to help users understand why a valid JSON export works while a media-only archive does not.</p>
+        </article>
+    </main>
+    <section class="footer"><div class="container footer-inner"><p>&copy; 2026 UnfollowerSpy. Privacy First. Local Processing only.</p><div class="footer-links"><a href="index.html" class="nav-link">Home</a><a href="blog.html" class="nav-link">Blog</a><a href="index.html#faq" class="nav-link">FAQ</a><a href="about.html" class="nav-link">About Us</a><a href="contact.html" class="nav-link">Contact</a><a href="privacy-policy.html" class="nav-link">Privacy Policy</a><a href="terms.html" class="nav-link">Terms</a></div></div></section>
+    <script>
+        const hamburgerMenuButton = document.getElementById('hamburgerMenuButton'); const navDropdownMenu = document.getElementById('navDropdownMenu');
+        function closeNavDropdown(){ if(navDropdownMenu) navDropdownMenu.classList.remove('open'); if(hamburgerMenuButton) hamburgerMenuButton.setAttribute('aria-expanded','false'); }
+        function toggleNavDropdown(){ if(!navDropdownMenu || !hamburgerMenuButton) return; const isOpen = navDropdownMenu.classList.toggle('open'); hamburgerMenuButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false'); }
+        if(hamburgerMenuButton) hamburgerMenuButton.addEventListener('click', function(event){ event.stopPropagation(); toggleNavDropdown(); });
+        if(navDropdownMenu) navDropdownMenu.querySelectorAll('.nav-dropdown-link').forEach(link => link.addEventListener('click', closeNavDropdown));
+        document.addEventListener('click', function(event){ if(!navDropdownMenu || !hamburgerMenuButton) return; if(!navDropdownMenu.contains(event.target) && !hamburgerMenuButton.contains(event.target)) closeNavDropdown(); });
+        window.addEventListener('resize', function(){ if(window.innerWidth > 768) closeNavDropdown(); });
+    </script>
+</body>
+</html>
