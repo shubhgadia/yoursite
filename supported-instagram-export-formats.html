@@ -9,8 +9,9 @@
     <link rel="canonical" href="https://unfollowerspy.com/supported-instagram-export-formats.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="content-page.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
     <nav>
@@ -32,9 +33,9 @@
             <ul>
                 <li>ZIP files downloaded from Instagram's export flow.</li>
                 <li>JSON format exports.</li>
-                <li>Files named `followers_1.json`, `followers.json`, or other follower JSON files.</li>
-                <li>A file named `following.json`.</li>
-                <li>Exports where follower files are inside `connections/followers_and_following/`.</li>
+                <li>Files named <code>followers_1.json</code>, <code>followers.json</code>, or other follower JSON files.</li>
+                <li>A file named <code>following.json</code>.</li>
+                <li>Exports where follower files are inside <code>connections/followers_and_following/</code>.</li>
             </ul>
 
             <h2>Not supported</h2>
@@ -48,10 +49,10 @@
 
             <h2>Best export settings</h2>
             <p>When requesting your file, choose JSON as the format and select only Followers and Following if Instagram offers category selection. Use the full date range or all time option, because the following list should represent your current account relationship data as completely as possible.</p>
-            <p>If Instagram sends multiple ZIP files, upload the ZIP that contains the `connections` folder and follower JSON files. Media-only ZIPs are usually not useful for this tool.</p>
+            <p>If Instagram sends multiple ZIP files, upload the ZIP that contains the <code>connections</code> folder and follower JSON files. Media-only ZIPs are usually not useful for this tool.</p>
 
             <h2>How to identify the right ZIP</h2>
-            <p>A useful ZIP usually contains folder names such as `connections` or `followers_and_following`. A media archive usually contains many files under folders like `media`, `stories`, `messages`, `photos`, or `videos`. If the archive is several gigabytes and mostly contains images or videos, it is probably not the focused follower export.</p>
+            <p>A useful ZIP usually contains folder names such as <code>connections</code> or <code>followers_and_following</code>. A media archive usually contains many files under folders like <code>media</code>, <code>stories</code>, <code>messages</code>, <code>photos</code>, or <code>videos</code>. If the archive is several gigabytes and mostly contains images or videos, it is probably not the focused follower export.</p>
             <p>You do not need to unzip the archive to use UnfollowerSpy, but understanding the difference can help if Instagram sends more than one file. Choose the ZIP that contains JSON account data rather than the one that contains only media files.</p>
 
             <h2>Why smaller exports are better</h2>
@@ -61,11 +62,11 @@
             <p>HTML exports are meant for a person to open and read. JSON exports are structured for software to parse consistently. Supporting JSON keeps the comparison more reliable and avoids fragile scraping of human-readable HTML pages.</p>
 
             <h2>How this page was tested</h2>
-            <p>The current parser was checked against Instagram archives containing `connections/followers_and_following/followers_1.json` and `connections/followers_and_following/following.json`. It also detects when a ZIP contains no JSON files and explains the problem to the user.</p>
+            <p>The current parser was checked against Instagram archives containing <code>connections/followers_and_following/followers_1.json</code> and <code>connections/followers_and_following/following.json</code>. It also detects when a ZIP contains no JSON files and explains the problem to the user.</p>
             <p>These notes will be updated if Instagram changes the export structure. If your export has a different follower file path, contact us with a redacted file listing rather than sending the full archive.</p>
         </article>
     </main>
-    <section class="footer"><div class="container footer-inner"><p>&copy; 2026 UnfollowerSpy. Privacy First. Local Processing only.</p><div class="footer-links"><a href="index.html" class="nav-link">Home</a><a href="blog.html" class="nav-link">Blog</a><a href="index.html#faq" class="nav-link">FAQ</a><a href="about.html" class="nav-link">About Us</a><a href="contact.html" class="nav-link">Contact</a><a href="privacy-policy.html" class="nav-link">Privacy Policy</a><a href="terms.html" class="nav-link">Terms</a></div></div></section>
+    <section class="footer"><div class="container footer-inner"><p>&copy; 2026 UnfollowerSpy. Privacy first. Local processing only.</p><div class="footer-links"><a href="index.html" class="nav-link">Home</a><a href="blog.html" class="nav-link">Blog</a><a href="index.html#faq" class="nav-link">FAQ</a><a href="about.html" class="nav-link">About Us</a><a href="contact.html" class="nav-link">Contact</a><a href="privacy-policy.html" class="nav-link">Privacy Policy</a><a href="terms.html" class="nav-link">Terms</a></div></div></section>
     <script>
         const hamburgerMenuButton = document.getElementById('hamburgerMenuButton'); const navDropdownMenu = document.getElementById('navDropdownMenu');
         function closeNavDropdown(){ if(navDropdownMenu) navDropdownMenu.classList.remove('open'); if(hamburgerMenuButton) hamburgerMenuButton.setAttribute('aria-expanded','false'); }
