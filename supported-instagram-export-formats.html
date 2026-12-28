@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Supported Instagram Export Formats - UnfollowerSpy</title>
-    <meta name="description" content="See which Instagram export formats UnfollowerSpy supports and how to request the correct Followers and Following JSON archive.">
+    <meta name="description" content="See which Instagram export formats UnfollowerSpy supports, from ZIP files to unzipped folders, and how to request the right Followers and following export.">
     <link rel="canonical" href="https://unfollowerspy.com/supported-instagram-export-formats.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,45 +24,47 @@
     <main class="page-shell">
         <article class="article-card">
             <span class="article-eyebrow">Reference</span>
-            <div class="article-meta"><span>Reviewed: June 2026</span><span>Compatibility notes</span></div>
+            <div class="article-meta"><span>Reviewed: December 2026</span><span>Compatibility notes</span></div>
             <h1>Supported Instagram Export Formats</h1>
-            <p>UnfollowerSpy supports Instagram exports that include follower and following lists in JSON format. It does not need your entire Instagram archive, and it does not need media, messages, stories, saved posts, ads information, or login history.</p>
+            <p>UnfollowerSpy supports Instagram exports that include follower and following lists in JSON or HTML format. It does not need your entire Instagram archive, and it does not need media, messages, stories, saved posts, ads information, or login history.</p>
             <p>Choosing the right export matters because the tool runs locally in your browser. A small, focused export is faster, safer, and easier to troubleshoot than a multi-gigabyte account archive.</p>
 
             <h2>Supported</h2>
             <ul>
                 <li>ZIP files downloaded from Instagram's export flow.</li>
-                <li>JSON format exports.</li>
-                <li>Files named <code>followers_1.json</code>, <code>followers.json</code>, or other follower JSON files.</li>
-                <li>A file named <code>following.json</code>.</li>
+                <li>JSON exports, which are the best choice.</li>
+                <li>HTML exports.</li>
+                <li>Follower files named <code>followers_1</code>, <code>followers_2</code>, and so on.</li>
+                <li>A file named <code>following.json</code> or <code>following.html</code>.</li>
                 <li>Exports where follower files are inside <code>connections/followers_and_following/</code>.</li>
+                <li>Unzipped exports. Choose the whole folder, or the followers and following files together.</li>
+                <li>Two exports at once, an older and a newer one, to see who unfollowed you in between.</li>
             </ul>
 
             <h2>Not supported</h2>
             <ul>
-                <li>HTML exports.</li>
                 <li>Archives that only contain photos, videos, reels, stories, or message attachments.</li>
-                <li>ZIP files with no JSON files.</li>
+                <li>ZIP files without a followers and following list.</li>
                 <li>Manually edited folders where the follower files were renamed or removed.</li>
                 <li>Live Instagram account connections, passwords, or session cookies.</li>
             </ul>
 
             <h2>Best export settings</h2>
-            <p>When requesting your file, choose JSON as the format and select only Followers and Following if Instagram offers category selection. Use the full date range or all time option, because the following list should represent your current account relationship data as completely as possible.</p>
-            <p>If Instagram sends multiple ZIP files, upload the ZIP that contains the <code>connections</code> folder and follower JSON files. Media-only ZIPs are usually not useful for this tool.</p>
+            <p>When requesting your file, choose JSON as the format and select only Followers and Following if Instagram offers category selection. Set the date range to All time. Instagram starts with Last year, which leaves out everyone who followed you before that, so they would wrongly appear as non-followers.</p>
+            <p>If Instagram sends multiple ZIP files, use the ZIP that contains the <code>connections</code> folder. If your followers are spread over several ZIP files, choose all of them together. Media-only ZIPs are not useful for this tool.</p>
 
             <h2>How to identify the right ZIP</h2>
             <p>A useful ZIP usually contains folder names such as <code>connections</code> or <code>followers_and_following</code>. A media archive usually contains many files under folders like <code>media</code>, <code>stories</code>, <code>messages</code>, <code>photos</code>, or <code>videos</code>. If the archive is several gigabytes and mostly contains images or videos, it is probably not the focused follower export.</p>
-            <p>You do not need to unzip the archive to use UnfollowerSpy, but understanding the difference can help if Instagram sends more than one file. Choose the ZIP that contains JSON account data rather than the one that contains only media files.</p>
+            <p>You do not need to unzip the archive to use UnfollowerSpy, but understanding the difference can help if Instagram sends more than one file. Choose the ZIP that contains account data rather than the one that contains only media files.</p>
 
             <h2>Why smaller exports are better</h2>
             <p>A smaller follower-only export is easier on your browser and better for privacy. The comparison does not need messages, media, contacts, ad topics, login records, or saved content. Keeping those categories out of the ZIP reduces the amount of personal data you handle and lowers the chance of upload errors.</p>
 
-            <h2>Why HTML exports are not supported</h2>
-            <p>HTML exports are meant for a person to open and read. JSON exports are structured for software to parse consistently. Supporting JSON keeps the comparison more reliable and avoids fragile scraping of human-readable HTML pages.</p>
+            <h2>JSON or HTML?</h2>
+            <p>HTML exports are meant for a person to open and read. JSON exports are structured for software. UnfollowerSpy reads the same names from both, so the list of non-followers is the same. JSON is still the better choice, because HTML files write dates as text in your account's language. If those dates cannot be read, the list is complete but the time filters are hidden.</p>
 
             <h2>How this page was tested</h2>
-            <p>The current parser was checked against Instagram archives containing <code>connections/followers_and_following/followers_1.json</code> and <code>connections/followers_and_following/following.json</code>. It also detects when a ZIP contains no JSON files and explains the problem to the user.</p>
+            <p>The current parser was checked against sample JSON and HTML exports that contain a <code>connections/followers_and_following/</code> folder with a followers and a following file. It also detects when a ZIP does not contain these lists and explains the problem to the user.</p>
             <p>These notes will be updated if Instagram changes the export structure. If your export has a different follower file path, contact us with a redacted file listing rather than sending the full archive.</p>
         </article>
     </main>

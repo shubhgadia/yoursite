@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Instagram Export Upload Errors and Fixes - UnfollowerSpy</title>
-    <meta name="description" content="Fix common Instagram export upload errors in UnfollowerSpy, including ZIP files with no JSON data, missing followers files, and oversized archives.">
+    <meta name="description" content="Fix common Instagram export upload errors in UnfollowerSpy: ZIP files without follower lists, broken downloads, missing followers, and oversized archives.">
     <link rel="canonical" href="https://unfollowerspy.com/upload-errors.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,45 +58,61 @@
     <main class="page-shell">
         <article class="article-card">
             <span class="article-eyebrow">Troubleshooting</span>
-            <div class="article-meta"><span>Reviewed: June 2026</span><span>Based on real export ZIP checks</span></div>
+            <div class="article-meta"><span>Reviewed: December 2026</span><span>Based on real export ZIP checks</span></div>
             <h1>Instagram Export Upload Errors and Fixes</h1>
-            <p>Most upload problems in UnfollowerSpy come from the export file, not from the browser. Instagram can generate several kinds of archives: media archives, message archives, account information archives, and follower/following archives. Only one of those contains the structured JSON lists UnfollowerSpy needs.</p>
+            <p>Most upload problems in UnfollowerSpy come from the export file, not from the browser. Instagram can generate several kinds of archives: media archives, message archives, account information archives, and follower/following archives. Only one of those contains the lists UnfollowerSpy needs.</p>
             <p>This guide explains what each common error means, how to fix it, and how to request the smallest export that works.</p>
 
-            <h2>Error: This zip file does not contain JSON data</h2>
-            <p>This means the ZIP opened successfully, but there were no <code>.json</code> files inside. A common cause is downloading a media-heavy archive that contains photos, videos, stories, or message attachments instead of structured account data.</p>
-            <p>Fix: request a new Instagram export and choose JSON format. If Instagram lets you customize the export, select only Followers and Following. Do not choose HTML format for this tool.</p>
+            <h2>Error: There is no followers or following list in this file</h2>
+            <p>The ZIP opened, but the two lists are not in it. A common cause is downloading a media-heavy archive that contains photos, videos, stories, or message attachments instead of account data. The expected files usually live in a path like <code>connections/followers_and_following/followers_1.json</code> and <code>connections/followers_and_following/following.json</code>.</p>
+            <p>Fix: request a new Instagram export and select only Followers and following. Choose JSON as the format if you can. HTML exports work too.</p>
 
-            <h2>Error: Followers and following data was not found</h2>
-            <p>This means the ZIP has JSON files, but not the specific follower lists needed for comparison. The expected files usually live in a path like <code>connections/followers_and_following/followers_1.json</code> and <code>connections/followers_and_following/following.json</code>.</p>
-            <p>Fix: create a new export with the Followers and Following category selected. If you exported a full archive, make sure Instagram included the <code>connections</code> folder.</p>
+            <h2>Error: This ZIP file could not be opened</h2>
+            <p>The download probably stopped before it was complete. This happens most often with large files and weak connections.</p>
+            <p>Fix: download the file from Instagram again and let it finish. If the download is no longer available, request a new export.</p>
+
+            <h2>Error: This is not an Instagram export</h2>
+            <p>You chose a file that is neither a ZIP nor one of the two lists, such as a photo or a screenshot.</p>
+            <p>Fix: choose the <code>.zip</code> file you downloaded from Instagram. If your device already unzipped it, choose the whole folder, or select the <code>followers_1</code> and <code>following</code> files together.</p>
 
             <h2>Error: Your followers or following list is missing</h2>
-            <p>This means the ZIP contains only one of the two lists, or one of them has no accounts in it. UnfollowerSpy needs both lists to compare them. Without your followers list, everyone you follow would wrongly appear as not following you back, so the tool stops instead of showing a misleading result.</p>
-            <p>Fix: request a new export with Followers and Following selected, the format set to JSON, and the date range set to All time.</p>
+            <p>This means only one of the two lists was found. UnfollowerSpy needs both lists to compare them. Without your followers list, everyone you follow would wrongly appear as not following you back, so the tool stops instead of showing a misleading result.</p>
+            <p>Fix: if you chose single files, select the <code>followers_1</code> file and the <code>following</code> file together. Otherwise request a new export with Followers and following selected, the format set to JSON, and the date range set to All time.</p>
 
             <h2>Error: One of the lists is damaged</h2>
-            <p>This means a followers or following file is in the ZIP but could not be read. The download may have been interrupted, or the file may have been edited. Download the ZIP from Instagram again and upload it without changing anything inside.</p>
+            <p>This means a followers or following file was found but could not be read. The download may have been interrupted, or the file may have been edited. Download the ZIP from Instagram again and upload it without changing anything inside.</p>
+
+            <h2>Error: These files come from different Instagram downloads</h2>
+            <p>This appears when the same list is there more than once, so the tool cannot tell which files belong together.</p>
+            <p>Fix: open the files of one download at a time. To compare an older export with a newer one, choose their two ZIP files together.</p>
+
+            <h2>Warning: This file may be missing followers</h2>
+            <p>The followers list starts on a recent date. That usually means the export covers only part of your history, because Instagram sets new exports to Last year. Everyone who followed you before that is left out and looks like a non-follower.</p>
+            <p>Fix: request a new export with the date range set to All time. If your account is new and you had no followers before that date, the list is complete, and you can say so with one click.</p>
+
+            <h2>Why your browser asks about uploading a folder</h2>
+            <p>When you choose a folder, some browsers ask whether you want to upload its files to this site. They ask this on every website. Here, the page only reads the files on your device, and nothing is sent.</p>
 
             <h2>Why very large ZIP files can fail</h2>
             <p>Some full Instagram archives are several gigabytes because they include media and message attachments. UnfollowerSpy processes files in your browser, so huge archives can be slow to read and may use more memory than your device can comfortably handle.</p>
             <p>The best fix is not to force the huge ZIP through the tool. Request a smaller export containing only Followers and Following. That export is usually much faster and avoids handling private data that is unrelated to the audit.</p>
 
             <h2>What to do if Instagram sends multiple files</h2>
-            <p>Instagram may split a large export into several ZIP files. One file might contain media, another might contain account data, and another might contain messages or other activity. If UnfollowerSpy rejects one file, try the ZIP that contains <code>connections</code> or <code>followers_and_following</code> data.</p>
-            <p>If you are not sure which file is correct, look at the file size and folder names. A huge archive full of photos and videos is usually not the right one. The useful follower export is often much smaller because it mostly contains structured JSON text.</p>
+            <p>Instagram may split a large export into several ZIP files. One file might contain media, another might contain account data, and another might contain messages or other activity. If UnfollowerSpy rejects one file, try the ZIP that contains <code>connections</code> or <code>followers_and_following</code> data. You can also choose all the ZIP files together, and the tool finds the right lists.</p>
+            <p>If you are not sure which file is correct, look at the file size and folder names. A huge archive full of photos and videos is usually not the right one. The useful follower export is often much smaller because it mostly contains text.</p>
 
             <h2>Quick diagnosis checklist</h2>
             <ul>
-                <li>If the ZIP contains no JSON files, it is the wrong export format or wrong archive category.</li>
-                <li>If the ZIP contains JSON but no follower files, the Followers and Following category was not included.</li>
+                <li>If the ZIP contains only photos, videos, or messages, it is the wrong archive category.</li>
+                <li>If the ZIP contains account data but no follower files, the Followers and following category was not included.</li>
+                <li>If people who follow you show up in the result, the date range was not set to All time.</li>
                 <li>If the ZIP is several gigabytes, export only the required category instead of a full account archive.</li>
                 <li>If the result seems old, request a fresh export and run the audit on the same day.</li>
             </ul>
 
             <h2>How this page was tested</h2>
             <p>This troubleshooting page was written after comparing two real Instagram ZIP exports: one archive that contained no JSON files and another archive that included <code>followers_1.json</code> and <code>following.json</code>. That difference is exactly why one file failed and the other could be processed.</p>
-            <p>The site now checks for the no-JSON case and shows a more specific message. That should help users fix the export instead of assuming the tool is broken.</p>
+            <p>The site now checks for each of the cases above and shows a message that says what to do. That should help users fix the export instead of assuming the tool is broken.</p>
         </article>
     </main>
     <section class="footer">

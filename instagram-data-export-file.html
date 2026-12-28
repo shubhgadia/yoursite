@@ -58,7 +58,7 @@
     <main class="page-shell">
         <article class="article-card">
             <span class="article-eyebrow">Guide</span>
-            <div class="article-meta"><span>Guide updated May 2026</span></div>
+            <div class="article-meta"><span>Guide updated December 2026</span></div>
             <h1>The Instagram Export Files You Need to Find Non-Followers</h1>
             <p>If you want to check who does not follow you back without giving a third-party app your Instagram login, the important source is your own Instagram data export. The export is a zip file that can contain many folders, but a follower audit only needs a small part of it: the files that describe who follows you and who you follow.</p>
 
@@ -66,12 +66,12 @@
             <p>A non-follower result comes from comparing two lists. The first list contains accounts that follow you. The second list contains accounts you follow. Any account in your following list that is missing from your followers list is an account that does not follow you back at the time the export was generated.</p>
             <p>That comparison is simple, but the source matters. Login-based tools may scrape, cache, or approximate results. An export-based workflow uses the data Instagram gives you directly. This makes it easier to understand what is being checked and why the result may differ from a live profile view if your export is old.</p>
 
-            <h2>Choose JSON, Not HTML</h2>
-            <p>When Instagram asks for an export format, choose JSON. The JSON format is structured for software to read. HTML exports are better for a person browsing files manually, but they are less reliable for automated comparison. If a tool says it supports the Instagram export, JSON is usually the safer option.</p>
+            <h2>JSON Is Best, HTML Works Too</h2>
+            <p>When Instagram asks for an export format, choose JSON. It is structured for software to read and stores exact dates. If you already have an HTML export, you can use it as well. UnfollowerSpy reads the same names from both formats, so you do not need a new export just for that.</p>
             <p>You can also keep the export smaller by selecting only followers and following when Instagram lets you customize the download. A smaller export downloads faster, opens faster, and reduces the amount of unrelated account history on your device.</p>
 
-            <h2>Do Not Unzip the File First</h2>
-            <p>UnfollowerSpy is designed to read the zip file directly in your browser. Keeping the file zipped reduces confusion because folder names, nested paths, and file names stay exactly as Instagram provided them. If you unzip the file and move pieces around, it becomes easier to upload the wrong folder or miss one of the required files.</p>
+            <h2>You Do Not Need to Unzip the File</h2>
+            <p>UnfollowerSpy reads the zip file directly in your browser. That is the simplest way, because folder names, nested paths, and file names stay exactly as Instagram provided them. If your device already unzipped the file, that works too. Choose the whole folder, or select the followers_1 and following files together.</p>
 
             <h2>Why This Is Safer Than a Login Tool</h2>
             <p>A login-based unfollower app asks for access to your account. That can create security alerts, temporary restrictions, or privacy concerns. An export-based check does not sign in as you. You request your own file from Instagram, download it, and compare the relevant lists locally.</p>
@@ -80,6 +80,7 @@
             <h2>Common Problems</h2>
             <ul>
                 <li>If no results appear, the export may not include followers and following data.</li>
+                <li>If people who follow you show up as non-followers, request a new export with the date range set to All time. Instagram starts with Last year.</li>
                 <li>If the numbers look outdated, request a new export and use the latest zip file.</li>
                 <li>If the file is very large, request only the follower-related data instead of a full account archive.</li>
             </ul>

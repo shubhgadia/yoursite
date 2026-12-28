@@ -18,22 +18,24 @@
     <main class="page-shell">
         <article class="article-card">
             <span class="article-eyebrow">Product Limits</span>
-            <div class="article-meta"><span>Reviewed: June 2026</span><span>Transparency note</span></div>
+            <div class="article-meta"><span>Reviewed: December 2026</span><span>Transparency note</span></div>
             <h1>What UnfollowerSpy Can and Cannot Detect</h1>
             <p>UnfollowerSpy is intentionally limited. It does not log in to Instagram, does not watch your account in the background, and does not claim to know hidden events. It compares the follower and following lists inside the export file you provide.</p>
 
             <h2>What it can detect</h2>
             <ul>
                 <li>Accounts you follow that are not listed as followers in the export.</li>
+                <li>Who left and who joined your followers list between two exports from different dates.</li>
                 <li>Total follower and following counts based on the parsed files.</li>
                 <li>Searchable usernames from the comparison result.</li>
                 <li>Time filtering when Instagram provides usable timestamps.</li>
+                <li>Exports that seem to leave out older followers.</li>
             </ul>
 
             <h2>What it cannot detect</h2>
             <ul>
                 <li>The exact moment someone unfollowed you.</li>
-                <li>Why someone stopped following you.</li>
+                <li>Why someone stopped following you, or whether they deleted or paused their account.</li>
                 <li>Live follower changes after the export was generated.</li>
                 <li>Private account status beyond what appears in the export.</li>
                 <li>Accounts missing from an incomplete or outdated export.</li>
@@ -43,18 +45,18 @@
             <p>Many unfollower tools promise live tracking because it sounds powerful. That usually requires risky account access or fragile automation. UnfollowerSpy chooses the safer tradeoff: no login, no account connection, and results based only on your own export.</p>
 
             <h2>Common misunderstandings</h2>
-            <p>If someone appears in the result, it means they were not present in your followers list inside the export. It does not always mean they recently unfollowed you. They may never have followed you, their account may have changed, or the export may be out of date.</p>
+            <p>If someone appears in the result, it means they were not present in your followers list inside the export. It does not always mean they recently unfollowed you. They may never have followed you, their account may have changed, or the export may be out of date. To find recent unfollowers, compare an older export with a newer one.</p>
             <p>If someone does not appear in the result, it means the export comparison did not flag them. That can be because they follow you, because they are missing from the following list, or because your export did not include complete data. The tool can only be as accurate as the file you provide.</p>
 
             <h2>How to get the most accurate result</h2>
-            <p>Request a fresh JSON export before running an audit. Choose Followers and Following, upload the newest ZIP, and review the results soon after the export is created. If you make major changes to your following list, request a new export before checking again.</p>
+            <p>Request a fresh JSON export before running an audit. Choose Followers and Following, set the date range to All time, upload the newest ZIP, and review the results soon after the export is created. If you make major changes to your following list, request a new export before checking again.</p>
 
             <h2>What to do with the result</h2>
             <p>Use the result as a review list, not an automatic action list. Some accounts are worth following even if they do not follow back: creators you learn from, businesses you support, news pages, communities, and private accounts that use Instagram differently. A good audit helps you make calmer decisions instead of chasing a perfect ratio.</p>
             <p>For large accounts, review in batches. Start with accounts you no longer recognize, inactive pages, old giveaway follows, or accounts that no longer match your feed. This is a healthier use of the tool than mass-unfollowing everyone in the result.</p>
 
             <h2>How this page was reviewed</h2>
-            <p>This page is based on the tool's actual parsing behavior. The code reads follower JSON files, reads <code>following.json</code>, compares usernames, and shows accounts from following that are missing from the follower set. Anything beyond that would require data the export may not contain.</p>
+            <p>This page is based on the tool's actual parsing behavior. The code reads the followers files and the following file, compares usernames, and shows accounts from following that are missing from your followers. With a second export, it also compares the two followers lists. Anything beyond that would require data the export may not contain.</p>
             <p>The page is intentionally conservative because overclaiming is one of the biggest problems in the unfollower-tool category. UnfollowerSpy should tell you what the data supports, not pretend to know more than the export can prove.</p>
         </article>
     </main>
